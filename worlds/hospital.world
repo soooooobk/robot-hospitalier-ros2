@@ -1,0 +1,288 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="hospital">
+    <gravity>0 0 -9.8</gravity>
+
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <direction>-0.5 0.1 -0.9</direction>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+    </light>
+
+
+    <light name="light_hall" type="point">
+      <pose>0 0 2.8 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation><range>20</range><linear>0.05</linear></attenuation>
+    </light>
+
+    <!-- SOL -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- MURS EXTÉRIEURS -->
+    <model name="wall_north">
+      <static>true</static><pose>0 12 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>24 0.3 3</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>24 0.3 3</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_south">
+      <static>true</static><pose>0 -12 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>24 0.3 3</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>24 0.3 3</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static><pose>12 0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.3 24 3</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.3 24 3</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_west">
+      <static>true</static><pose>-12 0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.3 24 3</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.3 24 3</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- MURS INTÉRIEURS -->
+    <model name="wall_int1">
+      <static>true</static><pose>3 6 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 12 3</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 12 3</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_int2">
+      <static>true</static><pose>-3 6 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 12 3</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 12 3</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_int3">
+      <static>true</static><pose>0 3 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>6 0.2 3</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>6 0.2 3</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- HALL ACCUEIL -->
+    <model name="sol_hall">
+      <static>true</static><pose>0 -3 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>6 6 0.02</size></box></geometry>
+          <material><ambient>0.85 0.92 1.0 1</ambient><diffuse>0.85 0.92 1.0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="comptoir">
+      <static>true</static><pose>0 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.5 0.6 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.5 0.6 1.0</size></box></geometry>
+          <material><ambient>0.2 0.4 0.8 1</ambient><diffuse>0.2 0.4 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- CHAISES SALLE ATTENTE -->
+    <model name="chaise1">
+      <static>true</static><pose>-4 -5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.1 0.3 0.7 1</ambient><diffuse>0.1 0.3 0.7 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="chaise2">
+      <static>true</static><pose>-3 -5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.1 0.3 0.7 1</ambient><diffuse>0.1 0.3 0.7 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="chaise3">
+      <static>true</static><pose>-2 -5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.1 0.3 0.7 1</ambient><diffuse>0.1 0.3 0.7 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="chaise4">
+      <static>true</static><pose>2 -5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.1 0.3 0.7 1</ambient><diffuse>0.1 0.3 0.7 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="chaise5">
+      <static>true</static><pose>3 -5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.1 0.3 0.7 1</ambient><diffuse>0.1 0.3 0.7 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- SALLE CONSULTATION -->
+    <model name="sol_consultation">
+      <static>true</static><pose>7.5 7.5 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>8 8 0.02</size></box></geometry>
+          <material><ambient>0.85 0.9 1.0 1</ambient><diffuse>0.85 0.9 1.0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="bureau_medecin">
+      <static>true</static><pose>9 9 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.5 0.7 0.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.5 0.7 0.8</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient><diffuse>0.6 0.4 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="lit_consultation">
+      <static>true</static><pose>6 8 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.8 2.0 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.8 2.0 0.5</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- SALLE URGENCES -->
+    <model name="sol_urgences">
+      <static>true</static><pose>-7.5 7.5 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>8 8 0.02</size></box></geometry>
+          <material><ambient>1.0 0.85 0.85 1</ambient><diffuse>1.0 0.85 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="lit_urgence1">
+      <static>true</static><pose>-6 7 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.8 2.0 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.8 2.0 0.5</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="lit_urgence2">
+      <static>true</static><pose>-9 7 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.8 2.0 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.8 2.0 0.5</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- PHARMACIE -->
+    <model name="sol_pharmacie">
+      <static>true</static><pose>-7.5 -7.5 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="vis"><geometry><box><size>8 8 0.02</size></box></geometry>
+          <material><ambient>0.85 1.0 0.85 1</ambient><diffuse>0.85 1.0 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="etagere1">
+      <static>true</static><pose>-10 -6 0.75 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.3 3.0 1.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.3 3.0 1.5</size></box></geometry>
+          <material><ambient>0.8 0.8 0.7 1</ambient><diffuse>0.8 0.8 0.7 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="comptoir_pharmacie">
+      <static>true</static><pose>-6 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.0 0.5 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.0 0.5 1.0</size></box></geometry>
+          <material><ambient>0.1 0.7 0.1 1</ambient><diffuse>0.1 0.7 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- PLANTES -->
+    <model name="plante1">
+      <static>true</static><pose>-5 -8 0.3 0 0 0</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.2</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.1 0.6 0.1 1</ambient><diffuse>0.1 0.6 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="plante2">
+      <static>true</static><pose>5 -8 0.3 0 0 0</pose>
+      <link name="link">
+        <visual name="vis"><geometry><cylinder><radius>0.2</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.1 0.6 0.1 1</ambient><diffuse>0.1 0.6 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

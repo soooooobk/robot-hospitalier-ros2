@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import JointState
+import math
+
+class WalkNode(Node):
+    def __init__(self):
+        super().__init__('walk_node')
+       self.pub = self.create_publisher(
+         
+ JointState, '/world/hospital/model/hospital_robot/joint_state', 10)
+        self.timer = self.create_timer(0.02, self.walk)
+        self.t = 0.0
+        self.step = 0
+        self.get_logger().info('Marche démarrée !')
+
+    def walk(self):
+        self.t += 0.02
+        msg = JointState()
+        msg.header.stamp = self.get_clock().now().to_msg()
+
+        msg.name = [
+            'torso_to_head',
+            'torso_to_left_leg',
+            'torso_to_right_leg',
+            'left_leg_to_foot',
+            'right_leg_to_foot',
+            'torso_to_left_arm',
+            'torso_to_right_arm',
+            'left_arm_to_forearm',
+            'right_arm_to_forearm',
+        ]
+
+        # Cycle de marche naturel
+        cycle = math.sin(self.t * 1.5)
+
+        msg.position = [
+            0.05 * math.sin(self.t * 0.5),  # tête
+            0.4 * cycle,                     # jambe gauche avant/arrière
+            -0.4 * cycle,                    # jambe droite avant/arrière
+            # Pieds : soulèvement naturel
+            max(0, 0.3 * math.sin(self.t * 1.5)),      # pied gauche
+            max(0, -0.3 * math.sin(self.t * 1.5)),     # pied droit
+            -0.3 * cycle,                    # bras gauche (opposé jambe)
+            0.3 * cycle,                     # bras droit
+            0.15 * abs(cycle),               # avant-bras gauche
+            0.15 * abs(cycle),               # avant-bras droit
+        ]
+
+        self.pub.publish(msg)
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = WalkNode()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+

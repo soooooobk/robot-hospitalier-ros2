@@ -1,0 +1,29 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - torso_to_head
+      - torso_to_left_arm
+      - torso_to_right_arm
+      - left_arm_to_forearm
+      - right_arm_to_forearm
+      - torso_to_left_leg
+      - torso_to_right_leg
+      - left_leg_to_foot
+      - right_leg_to_foot
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
